@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="panel formcard">
+  <h1>{{ title }}</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="name">Nama menu</label>
+      <input id="name" name="name" value="{{ item.name }}" required maxlength="40">
+    </div>
+    <div class="field">
+      <label for="category">Kategori</label>
+      <select id="category" name="category">
+        {% for c in categories %}<option value="{{ c }}" {{ 'selected' if item.category == c }}>{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="price">Harga (Rupiah)</label>
+      <input id="price" name="price" type="number" min="1000" max="500000" step="500" value="{{ item.price }}" required>
+      <span class="hint">Contoh: 28000 untuk 28K</span>
+    </div>
+    <div class="field">
+      <label for="image">Gambar</label>
+      <select id="image" name="image" data-preview="preview">
+        {% for im in images %}<option value="{{ im }}" {{ 'selected' if item.image == im }}>{{ im[:-4] }}</option>{% endfor %}
+      </select>
+      <img id="preview" class="preview" src="{{ url_for('static', filename='img/' ~ item.image) }}" alt="Pratinjau gambar" data-base="{{ url_for('static', filename='img/') }}">
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit">Simpan</button>
+      <a class="btn ghost" href="{{ url_for('admin') }}">Batal</a>
+    </div>
+  </form>
+</section>
+<script src="{{ url_for('static', filename='js/preview.js') }}"></script>
+{% endblock %}

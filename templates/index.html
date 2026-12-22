@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Katalog Menu{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Secangkir Cerita, Sepenuh Rasa</h1>
+  <p>Katalog menu Cafe Coffee — dari espresso klasik sampai minuman segar tanpa kopi.</p>
+  <form class="search" method="get" action="{{ url_for('index') }}">
+    <input type="search" name="q" value="{{ q }}" placeholder="Cari menu…" aria-label="Cari menu" maxlength="40">
+    <select name="category" aria-label="Kategori">
+      <option value="">Semua kategori</option>
+      <option value="Coffee" {{ 'selected' if cat == 'Coffee' }}>Coffee</option>
+      <option value="Non Coffee" {{ 'selected' if cat == 'Non Coffee' }}>Non Coffee</option>
+    </select>
+    <button class="btn" type="submit">Cari</button>
+  </form>
+</section>
+
+<section class="grid">
+  {% for category, items in grouped.items() %}
+    {% if not cat or cat == category %}
+    <article class="card">
+      <h2>
+        <svg viewBox="0 0 32 32" fill="none" stroke="#C97B5A" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 13h18v6a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M23 15h2a3 3 0 0 1 0 6h-3"/>
+          <path d="M11 4c-1 2 1 3 0 5M16 4c-1 2 1 3 0 5"/>
+        </svg>{{ category }}
+      </h2>
+      <div class="rule"></div>
+      {% for it in items %}
+        <div class="item">
+          <img src="{{ url_for('static', filename='img/' ~ it.image) }}" alt="Ilustrasi {{ it.name }}" loading="lazy">
+          <span class="name">{{ it.name }}</span>
+          <span class="dots"></span>
+          <span class="price">{{ it.price|rupiah_k }}</span>
+        </div>
+      {% else %}
+        <p class="empty">Menu tidak ditemukan.</p>
+      {% endfor %}
+      <p class="note">{{ CATEGORY_NOTES[category] }}</p>
+    </article>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endblock %}

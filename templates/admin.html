@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Kelola Menu</h1>
+  <p><a class="btn" href="{{ url_for('menu_new') }}">+ Tambah Menu</a></p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Aksi</th></tr></thead>
+    <tbody>
+    {% for it in items %}
+      <tr>
+        <td><img src="{{ url_for('static', filename='img/' ~ it.image) }}" alt=""></td>
+        <td>{{ it.name }}</td><td>{{ it.category }}</td><td>{{ it.price|rupiah }}</td>
+        <td class="actions">
+          <a class="btn sm ghost" href="{{ url_for('menu_edit', item_id=it.id) }}">Ubah</a>
+          <form method="post" action="{{ url_for('menu_delete', item_id=it.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn sm danger" type="submit">Hapus</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Audit Log (15 terakhir)</h2>
+  <div class="scroll">
+  <table class="mono">
+    <thead><tr><th>Waktu (UTC)</th><th>User</th><th>IP</th><th>Aksi</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for l in logs %}
+      <tr><td>{{ l.ts }}</td><td>{{ l.username or '-' }}</td><td>{{ l.ip }}</td><td>{{ l.action }}</td><td>{{ l.detail }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

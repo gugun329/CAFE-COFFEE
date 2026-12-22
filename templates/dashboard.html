@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Halo, {{ current_user }}!</h1>
+  <p>Anda login sebagai <span class="badge">{{ current_role }}</span>.
+    {% if current_role == 'admin' %}Anda dapat mengelola menu di <a href="{{ url_for('admin') }}">halaman Admin</a>.
+    {% else %}Hak akses Anda hanya untuk <b>melihat</b> data menu.{% endif %}</p>
+</section>
+
+<section class="stats">
+  <div class="stat"><b>{{ stats.total }}</b>Total menu</div>
+  <div class="stat"><b>{{ stats.coffee }}</b>Menu Coffee</div>
+  <div class="stat"><b>{{ stats.non }}</b>Menu Non Coffee</div>
+  <div class="stat"><b>{{ stats.avg|rupiah }}</b>Rata-rata harga</div>
+</section>
+
+<section class="panel">
+  <h2>Daftar Menu (read-only)</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th>Nama</th><th>Kategori</th><th>Harga</th></tr></thead>
+    <tbody>
+    {% for it in items %}
+      <tr>
+        <td><img src="{{ url_for('static', filename='img/' ~ it.image) }}" alt=""></td>
+        <td>{{ it.name }}</td><td>{{ it.category }}</td><td>{{ it.price|rupiah }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}
